@@ -27,15 +27,61 @@ model User {
   city      String?
   createdAt DateTime @default(now())
   reviews   Review[]
+  posts     Post[]
+  comments  Comment[]
+  postLikes PostLike[]
 }
 
 model Review {
   id        Int          @id @default(autoincrement())
   text      String
   rating    Int          @default(5)
-  service   String?      // which service they "used"
+  service   String?
   status    ReviewStatus @default(PENDING)
   userId    Int
   user      User         @relation(fields: [userId], references: [id])
   createdAt DateTime     @default(now())
+}
+
+enum PostCategory {
+  STORY
+  CONFESSION
+  COMPLAINT
+  CURSE_REQUEST
+  MEME
+  OTHER
+}
+
+model Post {
+  id        Int          @id @default(autoincrement())
+  text      String
+  category  PostCategory @default(OTHER)
+  anonymous Boolean      @default(false)
+  likes     Int          @default(0)
+  userId    Int
+  user      User         @relation(fields: [userId], references: [id])
+  comments  Comment[]
+  postLikes PostLike[]
+  createdAt DateTime     @default(now())
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  text      String
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  postId    Int
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model PostLike {
+  id     Int  @id @default(autoincrement())
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+  postId Int
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, postId])
 }

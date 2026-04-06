@@ -57,4 +57,7 @@ async function main() {
   }
 }
 
-main().catch(console.error).finally(() => prisma.$disconnect());
+main()
+  .then(() => require('./seed-posts.js'))
+  .catch(console.error)
+  .finally(() => prisma.$disconnect());
