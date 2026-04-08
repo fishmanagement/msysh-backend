@@ -85,3 +85,12 @@ model PostLike {
 
   @@unique([userId, postId])
 }
+
+model MerchOrder {
+  id        Int      @id @default(autoincrement())
+  product   String
+  size      String
+  name      String?
+  email     String?
+  createdAt DateTime @default(now())
+}
